@@ -8,6 +8,7 @@ function TodoItem({todo, onToggle, onDelete, onTagChange, tagOptions, onOpenMemo
             <div className="todo-info">
                 <input
                     type = 'checkbox'
+                    aria-label = {`${todo.text}を完了にする`}
                     checked = {todo.done}
                     onChange = {onToggle}
                 />
@@ -19,6 +20,7 @@ function TodoItem({todo, onToggle, onDelete, onTagChange, tagOptions, onOpenMemo
                 <select 
                 value =  {todo.tag} 
                 className="tag-label"
+                aria-label="タグを変更"
                 onChange = {(e) => onTagChange(e.target.value)}> 
                     {tagOptions.map((tag) => (
                         <option key={tag} value={tag}>{tag}</option>
@@ -51,6 +53,7 @@ function MemoPage({todo, onBack, onSaveMemo}){
                 </button>
             </div>
             <textarea
+                aria-label="メモ"
                 value = {memoText}
                 onChange = {(e) => setMemoText(e.target.value)}
                 rows = {10}
@@ -165,11 +168,13 @@ export default function App(){
                     {/* ToDo追加欄 */}
                     <div className="input-area">
                         <input
+                            aria-label="ToDoの内容"
                             value={text}
                             onChange={(e) => setText(e.target.value)}
                         />
                         <select 
                         className="filter-select" 
+                        aria-label="追加するタグ"
                         value={selectedTag} 
                         onChange = {(e) => setSelectedTag(e.target.value)}>
                             {tagOptions.map((tag) => (
@@ -185,6 +190,7 @@ export default function App(){
                     <div className="filter-btns">
                         <select 
                         className="filter-select"   
+                        aria-label="状態で絞り込み"
                         value={filter} onChange={(e) => updateFilter(e.target.value)}>
                             {filterOptions.map((option) => (
                                 <option key={option} value={option}>
@@ -194,6 +200,7 @@ export default function App(){
                         </select>
                         <select 
                         className="filter-select"   
+                        aria-label="タグで絞り込み"
                         value={filteredTag} onChange={(e) => setFilteredTag(e.target.value)}>
                             {tagFilterOptions.map((tag) => (
                                 <option key={tag} value={tag}>
@@ -204,6 +211,13 @@ export default function App(){
                     </div>
 
                     {/* ToDoリスト表示 */}
+                    {filteredTodos.length === 0 && (
+                        <p className="empty-message">
+                            {todos.length === 0
+                                ? 'ToDoがありません。上の欄から追加しましょう'
+                                : '条件に合うToDoはありません'}
+                        </p>
+                    )}
                     <ul>
                         {filteredTodos.map((todo) => (
                             <TodoItem 
