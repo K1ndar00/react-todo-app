@@ -8,6 +8,7 @@ function TodoItem({todo, onToggle, onDelete, onTagChange, tagOptions, onOpenMemo
             <div className="todo-info">
                 <input
                     type = 'checkbox'
+                    aria-label={`完了: ${todo.text}`}
                     checked = {todo.done}
                     onChange = {onToggle}
                 />
@@ -16,16 +17,17 @@ function TodoItem({todo, onToggle, onDelete, onTagChange, tagOptions, onOpenMemo
                 </span>
             </div>
             <div className="todo-actions">
-                <select 
-                value =  {todo.tag} 
+                <select
+                value =  {todo.tag}
                 className="tag-label"
-                onChange = {(e) => onTagChange(e.target.value)}> 
+                aria-label={`タグ変更: ${todo.text}`}
+                onChange = {(e) => onTagChange(e.target.value)}>
                     {tagOptions.map((tag) => (
                         <option key={tag} value={tag}>{tag}</option>
                     ))}
                 </select> 
-                <button className="memo-btn" onClick = {onOpenMemo}>メモ</button>
-                <button className="delete-btn" onClick = {onDelete}>削除</button>
+                <button className="memo-btn" aria-label={`メモ: ${todo.text}`} onClick = {onOpenMemo}>メモ</button>
+                <button className="delete-btn" aria-label={`削除: ${todo.text}`} onClick = {onDelete}>削除</button>
             </div>
         </li>
     );
@@ -51,6 +53,7 @@ function MemoPage({todo, onBack, onSaveMemo}){
                 </button>
             </div>
             <textarea
+                aria-label="メモ内容"
                 value = {memoText}
                 onChange = {(e) => setMemoText(e.target.value)}
                 rows = {10}
@@ -107,7 +110,13 @@ export default function App(){
     //-----------関数の一覧-------------
     //追加ボタンを押したときに呼ばれる関数
     function addTodo() {
-        setTodos([...todos, {id: Date.now(), text: text, done: false, tag: selectedTag}]); // 新しいtodoを追加
+        //ここに空欄の場合のエスケーぷを入れることができればいい。
+        //AI）.trim()を入れることによって、スペースのみの入力も空欄として扱われる
+        if(text.trim() === ""){
+            alert("有効な文字列を入力してください") //ここについては、後ほどErrorのuseStateを作成し当てはめる
+        }else{
+        setTodos([...todos, {id: Date.now(), text: text.trim(), done: false, tag: selectedTag}]); // 新しいtodoを追加(trimで空欄を削除)
+        }
         setText(''); // 入力欄を空にする
         //console.log(todos); // 実験的に追加
     }
@@ -165,12 +174,14 @@ export default function App(){
                     {/* ToDo追加欄 */}
                     <div className="input-area">
                         <input
+                            aria-label="新しいタスク"
                             value={text}
                             onChange={(e) => setText(e.target.value)}
                         />
-                        <select 
-                        className="filter-select" 
-                        value={selectedTag} 
+                        <select
+                        className="filter-select"
+                        aria-label="新しいタスクのタグ"
+                        value={selectedTag}
                         onChange = {(e) => setSelectedTag(e.target.value)}>
                             {tagOptions.map((tag) => (
                                 <option key={tag} value={tag}>
@@ -183,8 +194,9 @@ export default function App(){
                     
                     {/* フィルター選択欄 */}
                     <div className="filter-btns">
-                        <select 
-                        className="filter-select"   
+                        <select
+                        className="filter-select"
+                        aria-label="状態フィルター"
                         value={filter} onChange={(e) => updateFilter(e.target.value)}>
                             {filterOptions.map((option) => (
                                 <option key={option} value={option}>
@@ -192,8 +204,9 @@ export default function App(){
                                 </option>
                             ))}
                         </select>
-                        <select 
-                        className="filter-select"   
+                        <select
+                        className="filter-select"
+                        aria-label="タグフィルター"
                         value={filteredTag} onChange={(e) => setFilteredTag(e.target.value)}>
                             {tagFilterOptions.map((tag) => (
                                 <option key={tag} value={tag}>
