@@ -10,8 +10,6 @@ React + Vite で作った ToDo アプリ。データはブラウザの localStor
 - ToDo ごとのメモ（専用画面で編集・保存）
 - localStorage への自動保存
 
-詳細は [docs/features.md](docs/features.md) を参照。
-
 ## 起動方法
 
 ```bash
@@ -25,10 +23,8 @@ npm run preview  # ビルド結果の確認
 
 ## ドキュメント
 
-- [docs/features.md](docs/features.md) … 機能一覧と仕様
 - [docs/architecture.md](docs/architecture.md) … 構成・データ構造・設計メモ
 - [docs/issues.md](docs/issues.md) … 弱点・検討事項・改善候補（優先度付き）
-- [docs/changelog.md](docs/changelog.md) … Git 履歴から整理した開発の流れ
 
 ## 技術スタック
 
